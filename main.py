@@ -32,6 +32,9 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(entry + "\n")
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    with open(path, encoding="utf-8", newline="") as handle:
+        if handle.read() != entry + "\n":
+            raise OSError("written entry failed read-back verification")
 
 
 if __name__ == "__main__":
